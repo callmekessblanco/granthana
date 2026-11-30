@@ -1,0 +1,55 @@
+# GRANTHANA official website v1.0
+
+A buildless English-language website. Home presents the project, development
+status, publication titles, and featured characters. Characters contains the
+full nine-character catalogue with ages, roles, and links to individual
+profiles. Research displays both publication covers and links to Zenodo.
+World, Game, PERSONA Engine, Media, and About have interim pages.
+
+## Preview locally
+
+Double-click `index.html` to open the site in a browser. The stylesheet, fonts,
+and images load from this folder.
+
+For an HTTP preview, run a static server from this folder. For example, if
+Python 3 is installed:
+
+```sh
+python -m http.server 8080 --bind 127.0.0.1
+```
+
+Then open [http://127.0.0.1:8080/](http://127.0.0.1:8080/). Stop the server
+with Ctrl+C.
+
+## Publish on GitHub Pages
+
+1. After the site content is approved, copy this folder's contents into the root
+   of a dedicated site repository or a branch containing only the site. Include
+   `.nojekyll`, `Assets/`, `fonts/`, and `pages/`. Preserve file-name case.
+2. In **Settings → Pages**, select **Deploy from a branch**. Choose the site
+   branch and **/(root)**. Save.
+3. Open the URL shown in **Settings → Pages** and check Home, Characters, and
+   the roadmap link.
+
+If you use a GitHub Actions publishing workflow, upload this folder as the Pages
+artifact so that `index.html` is at its root. Publish this folder by itself to
+keep private project files outside the deployment.
+[GitHub Pages publishing guide](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
+
+## Update site content
+
+- Edit `index.html` to update milestones, publication titles, project copy,
+  and the featured roster. Keep publication titles and cover paths in sync
+  with `pages/research.html`. Each Home card links to its entry on Research.
+  Store cover files under `Assets/publications/`.
+- Edit `pages/characters.html` to update the catalogue. Adjust
+  `--portrait-x`, `--portrait-y`, or `--portrait-width` in `style.css` to
+  refine individual crops. The portrait layer clips to the central alpha
+  opening of the original frame. Edit full biographies in
+  `pages/characters/` and keep ages and roles in sync with the catalogue.
+- Update navigation or footer entries on each page when their public
+  destinations are approved. The header uses the story language names
+  Severian (RU) and Aldenic (EN). Aldenic indicates the current English
+  edition. Severian is marked unavailable until a Russian edition exists.
+- Typography is bundled locally. Cormorant Garamond is distributed under the
+  [SIL Open Font License](fonts/OFL.txt).

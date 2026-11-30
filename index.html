@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#211712">
+  <meta name="description" content="A fictional universe, a narrative engine, and a research project.">
+  <title>GRANTHANA — Official Website</title>
+  <link rel="icon" type="image/png" href="Assets/brand/granthana-logo.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="index.html">
+        <img src="Assets/brand/granthana-logo.png" width="2172" height="724" alt="GRANTHANA home">
+      </a>
+      <nav aria-label="Main navigation">
+        <ul class="nav-list">
+          <li><a href="index.html" aria-current="page">Home</a></li>
+          <li><a href="pages/world.html">World</a></li>
+          <li><a href="pages/characters.html">Characters</a></li>
+          <li><a href="pages/game.html">Game</a></li>
+          <li><a href="pages/engine.html">PERSONA Engine</a></li>
+          <li><a href="pages/research.html">Research</a></li>
+          <li><a href="pages/media.html">Media</a></li>
+          <li><a href="pages/about.html">About</a></li>
+        </ul>
+      </nav>
+      <div class="language" role="group" aria-label="Website language">
+        <span class="language-option" aria-disabled="true">Severian · RU<span class="sr-only"> (Russian, unavailable)</span></span>
+        <span class="language-option" aria-current="true">Aldenic · EN<span class="sr-only"> (English)</span></span>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <img class="hero-art" src="Assets/backgrounds/hero-desktop.png" width="2172" height="724" alt="" fetchpriority="high">
+      <div class="shell hero-inner">
+        <div class="hero-copy">
+          <img class="hero-logo" src="Assets/brand/granthana-logo.png" width="2172" height="724" alt="GRANTHANA">
+          <h1 id="hero-title">The story is woven,<br> not written.</h1>
+          <p>A fictional universe, a narrative engine, and a research project.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="development" aria-labelledby="development-title">
+      <div class="shell development-inner">
+        <div>
+          <p class="section-label">Game Development Status</p>
+          <h2 id="development-title">GRANTHANA <span>— In Development</span></h2>
+        </div>
+        <div class="milestones">
+          <div class="milestone-art" aria-hidden="true">
+            <img class="red-thread" src="Assets/controls/red-thread.svg" alt="">
+            <img class="milestone-knot" src="Assets/controls/knot-active.png" alt="">
+            <img class="milestone-knot" src="Assets/controls/knot-inactive.png" alt="">
+            <img class="milestone-knot" src="Assets/controls/knot-inactive.png" alt="">
+          </div>
+          <dl>
+            <div><dt>Current Milestone</dt><dd>To be announced</dd></div>
+            <div><dt>Next Milestone</dt><dd>To be announced</dd></div>
+            <div><dt>Last Updated</dt><dd>To be announced</dd></div>
+          </dl>
+        </div>
+        <a class="framed-link" href="pages/game.html#roadmap">View Roadmap</a>
+      </div>
+    </section>
+
+    <section class="research paper-section" aria-labelledby="research-title">
+      <div class="shell">
+        <h2 class="section-heading" id="research-title">Research Publications</h2>
+        <ol class="publications publications-carousel" id="publications" tabindex="0" aria-label="Research publications">
+          <li class="publication" id="new-neighbors">
+            <article>
+              <a class="publication-link" href="pages/research.html#new-neighbors">
+                <div class="publication-art">
+                  <img class="publication-cover" src="Assets/publications/new-neighbors.jpg" width="1280" height="720" alt="">
+                  <img class="publication-frame" src="Assets/frames/publication-frame-16x9.png" width="1672" height="941" alt="">
+                </div>
+                <h3 class="publication-title">New Neighbors: Consulting Fictional Characters to Design Antagonists</h3>
+              </a>
+            </article>
+          </li>
+          <li class="publication" id="stubborn-general">
+            <article>
+              <a class="publication-link" href="pages/research.html#stubborn-general">
+                <div class="publication-art">
+                  <img class="publication-cover" src="Assets/publications/stubborn-general.jpg" width="1280" height="720" alt="">
+                  <img class="publication-frame" src="Assets/frames/publication-frame-16x9.png" width="1672" height="941" alt="">
+                </div>
+                <h3 class="publication-title">How One Stubborn General Made Me Build an Entire World</h3>
+              </a>
+            </article>
+          </li>
+        </ol>
+        <div class="publication-controls" hidden>
+          <button class="publication-arrow" type="button" data-direction="-1" aria-label="Previous publication" aria-controls="publications">
+            <img src="Assets/controls/arrow-left.png" width="495" height="495" alt="">
+          </button>
+          <span class="publication-index"><span class="sr-only" role="status"></span>
+            <img src="Assets/controls/knot-active.png" width="1254" height="1254" alt="">
+            <img src="Assets/controls/knot-inactive.png" width="1254" height="1254" alt="">
+          </span>
+          <button class="publication-arrow" type="button" data-direction="1" aria-label="Next publication" aria-controls="publications">
+            <img src="Assets/controls/arrow-right.png" width="495" height="495" alt="">
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <div class="project-and-characters paper-section">
+      <div class="shell joint-inner">
+        <section class="project" aria-labelledby="project-title">
+          <h2 class="section-heading" id="project-title">The GRANTHANA Project</h2>
+          <p class="project-intro">GRANTHANA explores how autonomous characters, a persistent world, and individual knowledge can shape an emergent narrative.</p>
+          <ul class="principles">
+            <li>
+              <img src="Assets/icons/character-autonomy.png" alt="" loading="lazy">
+              <h3>Character Autonomy</h3>
+              <p>Characters possess their own goals, motivations, and decision-making logic.</p>
+            </li>
+            <li>
+              <img src="Assets/icons/persistent-world.png" alt="" loading="lazy">
+              <h3>Persistent World</h3>
+              <p>The world maintains continuity and evolves beyond individual player interactions.</p>
+            </li>
+            <li>
+              <img src="Assets/icons/emergent-narrative.png" alt="" loading="lazy">
+              <h3>Emergent Narrative</h3>
+              <p>Stories emerge through interactions, decisions, and consequences.</p>
+            </li>
+            <li>
+              <img src="Assets/icons/individual-knowledge.png" alt="" loading="lazy">
+              <h3>Individual Knowledge</h3>
+              <p>Characters act according to their own knowledge and perspective.</p>
+            </li>
+          </ul>
+        </section>
+        <section class="featured" aria-labelledby="featured-title">
+          <h2 class="section-heading" id="featured-title">Meet the Characters</h2>
+          <ul class="character-grid featured-grid">
+          <li class="character-card" id="ryoko-matsui">
+            <div class="portrait-window">
+              <img class="portrait" src="Assets/characters/ryoko-matsui.png" alt="" width="1229" height="1536" decoding="async">
+            </div>
+            <img class="character-frame" src="Assets/frames/character-frame.png" width="1122" height="1402" alt="" decoding="async">
+            <h3 class="character-name">Ryoko Matsui</h3>
+          </li>
+          <li class="character-card" id="hiromi-momiki">
+            <div class="portrait-window">
+              <img class="portrait" src="Assets/characters/hiromi-momiki.png" alt="" width="1229" height="1536" decoding="async">
+            </div>
+            <img class="character-frame" src="Assets/frames/character-frame.png" width="1122" height="1402" alt="" decoding="async">
+            <h3 class="character-name">Hiromi Momiki</h3>
+          </li>
+          <li class="character-card" id="takanori-kuroda">
+            <div class="portrait-window">
+              <img class="portrait" src="Assets/characters/takanori-kuroda.png" alt="" width="1122" height="1402" decoding="async">
+            </div>
+            <img class="character-frame" src="Assets/frames/character-frame.png" width="1122" height="1402" alt="" decoding="async">
+            <h3 class="character-name">Takanori Kuroda</h3>
+          </li>
+          </ul>
+          <a class="text-link" href="pages/characters.html">View All Characters</a>
+        </section>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <a class="footer-brand" href="index.html">GRANTHANA</a>
+      <nav aria-label="Project links">
+        <ul class="footer-links">
+          <li><a href="https://orcid.org/0009-0001-5765-7463">ORCID</a></li>
+          <li><a href="https://github.com/callmekessblanco">GitHub</a></li>
+          <li><a href="pages/research.html#publications" aria-label="Publications on Zenodo">Zenodo</a></li>
+          <li><a href="https://in.linkedin.com/in/kseniiaelkina">LinkedIn</a></li>
+          <li><a href="https://x.com/GranthanaAI" aria-label="Developer Diary on X">X</a></li>
+          <li><span role="link" aria-disabled="true">Press Kit</span></li>
+          <li><a href="mailto:granthana.ai@gmail.com">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
