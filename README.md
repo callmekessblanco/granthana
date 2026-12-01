@@ -4,7 +4,8 @@ A buildless English-language website. Home presents the project, development
 status, publication titles, and featured characters. Characters contains the
 full nine-character catalogue with ages, roles, and links to individual
 profiles. Research displays both publication covers and links to Zenodo.
-World, Game, PERSONA Engine, Media, and About have interim pages.
+World contains an interactive atlas of Shinkoku. Game, PERSONA Engine,
+Media, and About have interim pages.
 
 ## Preview locally
 
@@ -51,5 +52,10 @@ keep private project files outside the deployment.
   destinations are approved. The header uses the story language names
   Severian (RU) and Aldenic (EN). Aldenic indicates the current English
   edition. Severian is marked unavailable until a Russian edition exists.
+- Atlas content is in `pages/world.html` and mirrored as structured public
+  data in `data/world-atlas.json`. Keep both in sync when editing. Marker
+  positions are image pixels in the original 1122 × 1402 artwork, converted
+  to percentages in the HTML. Inland road distances and travel durations
+  follow the game's approved travel calibration.
 - Typography is bundled locally. Cormorant Garamond is distributed under the
   [SIL Open Font License](fonts/OFL.txt).

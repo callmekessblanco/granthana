@@ -1,0 +1,541 @@
+{
+  "map": {
+    "width": 1122,
+    "height": 1402
+  },
+  "categories": [
+    "Cities",
+    "Provinces & Territories",
+    "Mountains & Natural Landmarks",
+    "Seas & Islands"
+  ],
+  "locations": [
+    {
+      "id": "tenkyo",
+      "name": "Tenkyō",
+      "group": "Cities",
+      "mapPosition": {
+        "x": 399,
+        "y": 831
+      },
+      "category": "Imperial Capital",
+      "description": [
+        "The political and administrative heart of Shinkoku, situated on a broad coastal plain beside a major bay. Tenkyō is home to the imperial court and the central institutions of the empire. Major roads connect the capital to the northern provinces, Kagami, Nagisa and important maritime ports."
+      ]
+    },
+    {
+      "id": "maen",
+      "name": "Maen",
+      "group": "Cities",
+      "mapPosition": {
+        "x": 685,
+        "y": 942
+      },
+      "category": "Religious & Cultural Centre",
+      "description": [
+        "An ancient city of temples, monasteries, sacred traditions and scholarship. Maen preserves the religious and cultural heritage of Shinkoku, serving as a centre of pilgrimage, learning and artistic expression distinct from the political authority of Tenkyō."
+      ]
+    },
+    {
+      "id": "kagami",
+      "name": "Kagami",
+      "group": "Cities",
+      "mapPosition": {
+        "x": 659,
+        "y": 711
+      },
+      "category": "Agricultural & Military Centre",
+      "description": [
+        "A major city situated on fertile plains near the ancestral estates of House Kuroda. Its agricultural resources, roads and proximity to mountain passes make the surrounding area strategically important. Imperial military training grounds and mobilisation infrastructure are located in the region.",
+        "House Kuroda owns private estates nearby, not the city or the entire province."
+      ],
+      "relatedCharacterIds": [
+        "takanori-kuroda"
+      ]
+    },
+    {
+      "id": "tencho",
+      "name": "Tenchō",
+      "group": "Mountains & Natural Landmarks",
+      "nativeName": "天頂",
+      "mapPosition": {
+        "x": 412,
+        "y": 603
+      },
+      "meaning": "Heavenly Summit / Zenith",
+      "meaningType": "Meaning",
+      "category": "Mountain Range",
+      "description": [
+        "The principal mountain range of Shinkoku, forming a natural barrier between the central regions and the northern provinces. Its mountain passes carry merchants, pilgrims and military travellers.",
+        "A secluded mountain convent within the range is the place where Ryu Takami grew up."
+      ],
+      "relatedCharacterIds": [
+        "ryu-takami"
+      ]
+    },
+    {
+      "id": "yukihara",
+      "name": "Yukihara",
+      "group": "Provinces & Territories",
+      "nativeName": "雪原",
+      "mapPosition": {
+        "x": 494,
+        "y": 389
+      },
+      "meaning": "Snowfield",
+      "meaningType": "Meaning",
+      "alternativeNames": [
+        "Yukiguni — Snow Country"
+      ],
+      "category": "Northern Province",
+      "description": [
+        "A northern province characterised by broad plains, river valleys, forested mountains and long snowy winters. Its settlements and agricultural lands remain active throughout the changing seasons.",
+        "Yukihara is the ancestral home of Ryoko Matsui and the location of her family's estate. The province also lies along an important northern military route."
+      ],
+      "relatedCharacterIds": [
+        "ryoko-matsui"
+      ]
+    },
+    {
+      "id": "kaikyo",
+      "name": "Kaikyō",
+      "group": "Mountains & Natural Landmarks",
+      "mapPosition": {
+        "x": 477,
+        "y": 495
+      },
+      "meaning": "Mirror of Winter",
+      "meaningType": "Poetic designation",
+      "category": "Lake",
+      "description": [
+        "A large lake within Yukihara, reflecting the natural beauty and seasonal contrasts of the northern province. It forms part of the region's established physical geography."
+      ]
+    },
+    {
+      "id": "tenryu",
+      "name": "Tenryū",
+      "group": "Mountains & Natural Landmarks",
+      "mapPosition": {
+        "x": 533,
+        "y": 531
+      },
+      "category": "River System",
+      "description": [
+        "One of Shinkoku's principal waterways, connecting the north-central mountains, inland plains and the capital region.",
+        "A summer residence of the imperial family stands near the river, south of Tenkyō."
+      ]
+    },
+    {
+      "id": "nagisa",
+      "name": "Nagisa",
+      "group": "Provinces & Territories",
+      "nativeName": "渚",
+      "mapPosition": {
+        "x": 500,
+        "y": 1030
+      },
+      "meaning": "Shore / Water's Edge",
+      "meaningType": "Meaning",
+      "category": "Southern Coastal Region",
+      "description": [
+        "A warm coastal region of sheltered bays, fishing settlements, gardens and natural harbours. Nagisa is closely associated with maritime commerce and the historic lands of House Mori.",
+        "The principal estate of House Momiki is also located in Nagisa, connecting the region to the background of Hiromi Momiki."
+      ],
+      "relatedCharacterIds": [
+        "ren-mori",
+        "hiromi-momiki"
+      ]
+    },
+    {
+      "id": "hokkai-nyima",
+      "name": "Hokkai / Nyima",
+      "group": "Provinces & Territories",
+      "mapPosition": {
+        "x": 558,
+        "y": 132
+      },
+      "category": "Northern Territory",
+      "description": [
+        "An incorporated northern territory beyond the main lands of Yukihara. Its mountainous forests, fortified settlements and military roads form a politically sensitive frontier.",
+        "Some members of the local nobility maintain their allegiance to Tenkyō, while others seek greater autonomy or independence."
+      ]
+    },
+    {
+      "id": "nakrong",
+      "name": "Nakrong",
+      "group": "Cities",
+      "mapPosition": {
+        "x": 444,
+        "y": 187
+      },
+      "category": "Regional Capital",
+      "description": [
+        "The capital of Hokkai / Nyima and a major northern administrative and strategic centre. Reaching Nakrong requires travelling through difficult mountain terrain and demanding northern passes."
+      ]
+    },
+    {
+      "id": "oninoniwa",
+      "name": "Oninoniwa",
+      "group": "Mountains & Natural Landmarks",
+      "mapPosition": {
+        "x": 505,
+        "y": 255
+      },
+      "meaning": "Demons' Domain",
+      "meaningType": "Meaning",
+      "category": "Northern Mountain Region",
+      "description": [
+        "A rugged mountain wilderness between Yukihara and the far northern territories. Difficult terrain and limited routes make passage through the region particularly demanding."
+      ]
+    },
+    {
+      "id": "oninoniwa-toge",
+      "name": "Oninoniwa-tōge",
+      "group": "Mountains & Natural Landmarks",
+      "mapPosition": {
+        "x": 463,
+        "y": 349
+      },
+      "category": "Mountain Pass",
+      "description": [
+        "A dangerous northern mountain passage connecting the lands beyond Yukihara with Hokkai / Nyima. Its difficult conditions contribute to the considerable length of journeys towards Nakrong.",
+        "This is not the peaceful mountain pass near the Kuroda estates."
+      ]
+    },
+    {
+      "id": "encho",
+      "name": "Enchō",
+      "group": "Seas & Islands",
+      "mapPosition": {
+        "x": 332,
+        "y": 1241
+      },
+      "meaning": "Land of Fire",
+      "meaningType": "Poetic designation",
+      "category": "Volcanic Region",
+      "description": [
+        "A southern island and coastal region marked by volcanic activity. Enchō forms part of the southern maritime landscape and the network of routes connecting Shinkoku with distant waters."
+      ]
+    },
+    {
+      "id": "naikai",
+      "name": "Naikai",
+      "group": "Seas & Islands",
+      "mapPosition": {
+        "x": 188,
+        "y": 195
+      },
+      "meaning": "Small Sea",
+      "meaningType": "Meaning",
+      "category": "Sea",
+      "description": [
+        "A sheltered or semi-enclosed maritime basin northwest of the main lands of Shinkoku, associated with western trade and naval routes."
+      ]
+    },
+    {
+      "id": "daikai",
+      "name": "Daikai",
+      "group": "Seas & Islands",
+      "mapPosition": {
+        "x": 819,
+        "y": 526
+      },
+      "meaning": "Great Sea",
+      "meaningType": "Meaning",
+      "category": "Sea",
+      "description": [
+        "The vast maritime expanse east and southeast of Shinkoku, opening towards distant sea routes beyond the empire."
+      ]
+    },
+    {
+      "id": "onkai",
+      "name": "Onkai",
+      "group": "Seas & Islands",
+      "mapPosition": {
+        "x": 757,
+        "y": 1158
+      },
+      "meaning": "Hot Sea",
+      "meaningType": "Meaning",
+      "category": "Sea",
+      "description": [
+        "The southern waters surrounding the volcanic region of Enchō and the empire's southern maritime routes."
+      ]
+    },
+    {
+      "id": "kaiho",
+      "name": "Kaiho",
+      "group": "Seas & Islands",
+      "mapPosition": {
+        "x": 166,
+        "y": 427
+      },
+      "meaning": "Steps into the World",
+      "meaningType": "Poetic designation",
+      "category": "Archipelago",
+      "description": [
+        "An island region connecting Shinkoku to external maritime routes. Its geographical position makes it part of the wider network of southern navigation and overseas exchange."
+      ]
+    }
+  ],
+  "nations": [
+    {
+      "id": "shinkoku",
+      "name": "Shinkoku",
+      "description": [
+        "The central setting of GRANTHANA, an imperial civilisation shaped by its mountains, maritime routes, aristocratic houses and imperial institutions."
+      ],
+      "nativeName": "神国",
+      "capital": "Tenkyō",
+      "meaning": "The Divine Country",
+      "traditionalName": "Kami no Kuni — Land of Gods",
+      "category": "Maritime Empire"
+    },
+    {
+      "id": "qingtian",
+      "name": "Qingtian",
+      "description": [
+        "A major continental civilisation whose political influence extends towards neighbouring Seiran.",
+        "Qingtian regards Seiran as part of its traditional sphere of influence, while Shinkoku gradually expands its own commercial and diplomatic presence there.",
+        "This intersection of interests makes the western maritime corridor one of the most significant diplomatic regions of the known world."
+      ],
+      "nativeName": "擎天",
+      "capital": "Tianzhu",
+      "meaning": "Holding Up the Sky",
+      "traditionalName": "All Under Heaven",
+      "category": "Continental Power"
+    },
+    {
+      "id": "seiran",
+      "name": "Seiran",
+      "description": [
+        "A small but strategically significant country situated between Qingtian and Shinkoku.",
+        "Although formally independent, Seiran maintains deep historical and cultural connections with Qingtian while increasingly engaging with Shinkoku through commerce and politics.",
+        "It is the ancestral homeland of House Tachibana, whose historical titles, estates and relationships connect the aristocracy of both countries.",
+        "Its position gives Seiran a political importance far greater than its geographical size might suggest."
+      ],
+      "capital": "Ryūsei",
+      "category": "Independent Buffer State"
+    },
+    {
+      "id": "severia",
+      "name": "Severia",
+      "description": [
+        "A northern mainland power connected to Shinkoku through both a land frontier and maritime trade.",
+        "Its relationship with the empire is shaped by commercial interests and the political instability of the northern territories.",
+        "The frontier surrounding Hokkai / Nyima remains a sensitive region where the interests of the two states may intersect.",
+        "Despite their shared land frontier, much of their established commercial exchange takes place through maritime routes."
+      ],
+      "capital": "Veliar",
+      "traditionalName": "Hokuren",
+      "category": "Northern Continental Power"
+    },
+    {
+      "id": "bahusvana",
+      "name": "Bahusvanā",
+      "description": [
+        "A major civilisation situated far to the south of Shinkoku, connected to the empire through long-distance maritime routes.",
+        "Its name evokes a multiplicity of voices and sounds, reflecting the distinctive linguistic identity of the country.",
+        "A voyage between Shinkoku and Bahusvanā takes approximately one month under favourable conditions."
+      ],
+      "nativeName": "बहुस्वना",
+      "alternativeNames": [
+        "Bahusvana"
+      ],
+      "capital": "Svaranpura",
+      "meaning": "Many-Voiced / Many-Resounding",
+      "category": "Southern Civilisation"
+    },
+    {
+      "id": "maiora",
+      "name": "Maiora",
+      "description": [
+        "An established western maritime power with longstanding connections to the East.",
+        "Maiora was among the earliest distant western nations to develop sustained relations with the eastern world, establishing a historic commercial presence within Shinkoku's international maritime network.",
+        "The voyage between Shinkoku and Maiora takes approximately two and a half months."
+      ],
+      "capital": "Primavera",
+      "category": "Western Maritime Power"
+    },
+    {
+      "id": "alden",
+      "name": "Alden",
+      "description": [
+        "A western maritime nation situated even farther from Shinkoku than Maiora.",
+        "Alden represents a more distant direction of international exchange, connected to Shinkoku through extended sea routes.",
+        "The Aldenic language is also one of the international languages of the GRANTHANA world.",
+        "A voyage between Shinkoku and Alden takes approximately four months."
+      ],
+      "capital": "Veroza",
+      "category": "Distant Western Maritime Power"
+    }
+  ],
+  "journeys": {
+    "maritime": [
+      {
+        "route": "Shinkoku — Seiran",
+        "duration": "2 days"
+      },
+      {
+        "route": "Seiran — Qingtian",
+        "duration": "2 days"
+      },
+      {
+        "route": "Shinkoku — Qingtian",
+        "duration": "1 week"
+      },
+      {
+        "route": "Shinkoku — Severia",
+        "duration": "2 weeks"
+      },
+      {
+        "route": "Shinkoku — Bahusvanā",
+        "duration": "1 month"
+      },
+      {
+        "route": "Shinkoku — Maiora",
+        "duration": "2.5 months"
+      },
+      {
+        "route": "Shinkoku — Alden",
+        "duration": "4 months"
+      }
+    ],
+    "inland": [
+      {
+        "route": "Tenkyō — Kuroda estates near Kagami",
+        "distanceKm": 153,
+        "duration": "3 days"
+      },
+      {
+        "route": "Kuroda estates — Matsui estate in Yukihara",
+        "distanceKm": 142,
+        "duration": "4 days"
+      },
+      {
+        "route": "Matsui estate — Nakrong",
+        "distanceKm": 202,
+        "duration": "14 days"
+      },
+      {
+        "route": "Tenkyō — Nagisa",
+        "distanceKm": 225,
+        "duration": "4–5 days"
+      }
+    ]
+  },
+  "languages": [
+    {
+      "nation": "Shinkoku",
+      "language": "Shinkoku language"
+    },
+    {
+      "nation": "Qingtian",
+      "language": "Qingtian language"
+    },
+    {
+      "nation": "Seiran",
+      "language": "Seiran language"
+    },
+    {
+      "nation": "Severia",
+      "language": "Severian"
+    },
+    {
+      "nation": "Bahusvanā",
+      "language": "Bahusvanan"
+    },
+    {
+      "nation": "Maiora",
+      "language": "Maioran"
+    },
+    {
+      "nation": "Alden",
+      "language": "Aldenic"
+    }
+  ],
+  "etymologies": [
+    {
+      "name": "Shinkoku",
+      "nativeName": "神国",
+      "meaning": "Divine Country / Country of Gods",
+      "meaningType": "Meaning"
+    },
+    {
+      "name": "Kami no Kuni",
+      "nativeName": "神の国",
+      "meaning": "Land of Gods",
+      "meaningType": "Traditional or poetic designation"
+    },
+    {
+      "name": "Qingtian",
+      "nativeName": "擎天",
+      "meaning": "Holding Up the Sky",
+      "meaningType": "Meaning"
+    },
+    {
+      "name": "Bahusvanā",
+      "nativeName": "बहुस्वना",
+      "meaning": "Many-Voiced / Many-Resounding",
+      "meaningType": "Meaning"
+    },
+    {
+      "name": "Tenchō",
+      "nativeName": "天頂",
+      "meaning": "Heavenly Summit / Zenith",
+      "meaningType": "Meaning"
+    },
+    {
+      "name": "Yukihara",
+      "nativeName": "雪原",
+      "meaning": "Snowfield",
+      "meaningType": "Meaning"
+    },
+    {
+      "name": "Yukiguni",
+      "meaning": "Snow Country",
+      "meaningType": "Traditional or poetic designation"
+    },
+    {
+      "name": "Kaikyō",
+      "meaning": "Mirror of Winter",
+      "meaningType": "Traditional or poetic designation"
+    },
+    {
+      "name": "Nagisa",
+      "nativeName": "渚",
+      "meaning": "Shore / Water's Edge",
+      "meaningType": "Meaning"
+    },
+    {
+      "name": "Oninoniwa",
+      "meaning": "Demons' Domain",
+      "meaningType": "Meaning"
+    },
+    {
+      "name": "Enchō",
+      "meaning": "Land of Fire",
+      "meaningType": "Traditional or poetic designation"
+    },
+    {
+      "name": "Naikai",
+      "meaning": "Small Sea",
+      "meaningType": "Meaning"
+    },
+    {
+      "name": "Daikai",
+      "meaning": "Great Sea",
+      "meaningType": "Meaning"
+    },
+    {
+      "name": "Onkai",
+      "meaning": "Hot Sea",
+      "meaningType": "Meaning"
+    },
+    {
+      "name": "Kaiho",
+      "meaning": "Steps into the World",
+      "meaningType": "Traditional or poetic designation"
+    }
+  ]
+}
