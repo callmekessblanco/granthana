@@ -59,3 +59,20 @@ keep private project files outside the deployment.
   follow the game's approved travel calibration.
 - Typography is bundled locally. Cormorant Garamond is distributed under the
   [SIL Open Font License](fonts/OFL.txt).
+
+## Add a research publication
+
+1. Use an existing article HTML file in `pages/research/` as the template.
+   Set the canonical URL, official title, author tags, exact publication date,
+   DOI, and visible author-written abstract. Use one citation_author tag per
+   author and use YYYY/MM/DD for citation_publication_date.
+2. Confirm redistribution rights and copy the unchanged repository PDFs into
+   the same directory as the HTML page. Verify the source checksum, the text
+   layer on each page, and the 5 MB file limit. Credit the author, link the
+   original record and license, and label any alternate language files.
+3. Set citation_pdf_url to the absolute HTTPS address of the full text matching
+   the landing page's language. Link all delivered versions in the body.
+4. Add a normal HTML link in `pages/research.html` and the landing page's
+   canonical URL in `sitemap.xml`. Verify the article and PDF URLs after
+   deployment. The robots.txt that governs this Pages project lives at the
+   root of the host, above the `/granthana/` directory.
