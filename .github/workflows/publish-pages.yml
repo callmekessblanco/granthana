@@ -1,0 +1,43 @@
+name: Publish site and regenerate sitemap
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Generate and check the sitemap
+        run: node scripts/check-search.mjs --write-sitemap
+      - name: Stage public site files
+        run: |
+          mkdir -p _site/scripts
+          cp -R Assets data fonts pages _site/
+          cp scripts/*.js _site/scripts/
+          cp .nojekyll favicon.ico index.html script.js sitemap.xml style.css world-atlas.css google2a299fb540029688.html _site/
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    permissions:
+      pages: write
+      id-token: write
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4

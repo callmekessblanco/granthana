@@ -1,6 +1,6 @@
 
 import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
-import { dirname, join, relative, resolve } from 'node:path';
+import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -13,7 +13,7 @@ const pages = ['index.html', ...walk(join(root, 'pages'))
   .filter((path) => path.endsWith('.html')).map((path) => relative(root, path).replaceAll('\\', '/')).sort()];
 const errors = [];
 const checks = new Map(pages.map((path) => [path, readFileSync(join(root, path), 'utf8')]));
-const urlFor = (path) => new URL(path === 'index.html' ? '' : path, base).href;
+const urlFor = (path) => new URL(path === 'index.html' ? '' : path.split('/').map(encodeURIComponent).join('/'), base).href;
 const meta = (html, name) => [...html.matchAll(/<meta\s+name="([^"]+)"\s+content="([^"]*)"/gi)]
   .filter((match) => match[1].toLowerCase() === name).map((match) => match[2]);
 const canIndex = (html) => !['robots', 'googlebot'].some((name) =>

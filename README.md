@@ -72,18 +72,17 @@ keep private project files outside the deployment.
    original record and license, and label any alternate language files.
 3. Set citation_pdf_url to the absolute HTTPS address of the full text matching
    the landing page's language. Link all delivered versions in the body.
-4. Add a normal HTML link in `pages/research.html` and the landing page's
-   canonical URL in `sitemap.xml`. Verify the article and PDF URLs after
+4. Add a normal HTML link in the Research catalogue. GitHub Actions updates the sitemap. Verify the article and PDF URLs after
    deployment. The robots.txt that governs this Pages project lives at the
    root of the host, above the `/granthana/` directory.
 
 ## Search readiness before publishing
 
-Run `node scripts/check-search.mjs --write-sitemap` after updating public pages.
-Run `node scripts/check-search.mjs` to check sitemap coverage, canonical URLs,
-relative links, and publication markup before pushing. The Search readiness
-workflow runs the same read-only check on GitHub. GitHub Pages continues to
-deploy from the root of the main branch.
+On each push to main, GitHub Actions generates sitemap.xml from index.html
+and the public HTML files under pages/, checks the site, and deploys the
+staged public files to GitHub Pages. Pages with noindex directives are
+excluded. Run the same generation and checks locally with
+node scripts/check-search.mjs --write-sitemap.
 
 ### Google Search Console
 
