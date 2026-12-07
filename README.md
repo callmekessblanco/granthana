@@ -76,3 +76,21 @@ keep private project files outside the deployment.
    canonical URL in `sitemap.xml`. Verify the article and PDF URLs after
    deployment. The robots.txt that governs this Pages project lives at the
    root of the host, above the `/granthana/` directory.
+
+## Search readiness before publishing
+
+Run `node scripts/check-search.mjs --write-sitemap` after updating public pages.
+Run `node scripts/check-search.mjs` to check sitemap coverage, canonical URLs,
+relative links, and publication markup before pushing. The Search readiness
+workflow runs the same read-only check on GitHub. GitHub Pages continues to
+deploy from the root of the main branch.
+
+### Google Search Console
+
+Use a URL-prefix property for `https://callmekessblanco.github.io/granthana/`.
+Keep the HTML verification file issued by Google at the project root. The
+verification file is excluded from the sitemap. Once ownership is verified,
+submit `sitemap.xml` in Sitemaps. In URL Inspection, test each new publication
+landing page and use Request indexing. Use the live report to check crawl
+access and the Google-selected canonical. Keep the original Zenodo record
+and files as the bibliography and full-text source for every update.
