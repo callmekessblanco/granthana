@@ -248,7 +248,8 @@ a { color: inherit; }
 .publications {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(.8rem, 2vw, 1.8rem);
+  --publication-gap: clamp(.8rem, 2vw, 1.8rem);
+  gap: var(--publication-gap);
   max-width: 66rem;
   margin: 1.15rem auto 0;
   padding: 0;
@@ -277,6 +278,19 @@ a { color: inherit; }
   font-size: clamp(1.35rem, 2.1vw, 1.95rem);
 }
 .publication-controls { display: none; }
+.publications-carousel {
+  grid-template-columns: none;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - var(--publication-gap)) / 2);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-color: var(--gold) transparent;
+  scrollbar-width: thin;
+}
+.publications-carousel:has(+ .publication-controls:not([hidden])) { scrollbar-width: none; }
+.publications-carousel .publication { scroll-snap-align: start; }
+.publication-controls:not([hidden]) { display: flex; justify-content: center; align-items: center; gap: .75rem; margin-top: .55rem; }
 .publication-arrow {
   display: grid;
   place-items: center;
@@ -292,6 +306,7 @@ a { color: inherit; }
 .publication-arrow:disabled { opacity: .45; cursor: default; }
 .publication-index { display: flex; gap: .35rem; align-items: center; }
 .publication-index img { width: 1.12rem; height: auto; }
+.publication-index img[hidden] { display: none; }
 
 .project-and-characters { padding-block: clamp(2rem, 4.4vw, 4rem); }
 .joint-inner { display: grid; grid-template-columns: minmax(0, .97fr) minmax(0, 1.03fr); gap: clamp(1rem, 3vw, 3rem); }
@@ -500,20 +515,7 @@ a { color: inherit; }
   .development h2 { font-size: clamp(1.55rem, 5.9vw, 2rem); }
   .milestones { width: min(100%, 28rem); justify-self: center; }
   .publications { grid-template-columns: minmax(0, 1fr); }
-  .publications-carousel {
-    grid-template-columns: none;
-    grid-auto-flow: column;
-    grid-auto-columns: 100%;
-    gap: .75rem;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scroll-behavior: smooth;
-    scrollbar-color: var(--gold) transparent;
-    scrollbar-width: thin;
-  }
-  .publications-carousel:has(+ .publication-controls:not([hidden])) { scrollbar-width: none; }
-  .publications-carousel .publication { scroll-snap-align: start; }
-  .publication-controls:not([hidden]) { display: flex; justify-content: center; align-items: center; gap: .75rem; margin-top: .55rem; }
+  .publications-carousel { --publication-gap: .75rem; grid-template-columns: none; grid-auto-columns: 100%; }
   .catalogue-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .profile-layout { grid-template-columns: minmax(0, 1fr); }
   .profile-portrait { width: min(75%, 18rem); }
