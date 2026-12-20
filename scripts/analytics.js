@@ -42,9 +42,19 @@ settings.type="button";settings.textContent="Analytics settings";
 settings.setAttribute("aria-expanded","false");
 settings.setAttribute("aria-controls","granthana-analytics-choice");
 settings.style.cssText="font:inherit;font-size:inherit;background:transparent;color:inherit;border:0;text-decoration:underline;cursor:pointer;padding:.15em 0";
+const privacyUrl="/granthana/pages/about.html#analytics-privacy";
+function privacyLink(){
+  const link=document.createElement("a");
+  link.href=privacyUrl;link.textContent="Analytics and privacy";
+  return link;
+}
 const list=document.querySelector(".site-footer .footer-links");
-if(list){const item=document.createElement("li");item.append(settings);list.append(item);}
-else (document.querySelector("footer")||document.body).append(settings);
+if(list){
+  for(const element of [privacyLink(),settings]){
+    const item=document.createElement("li");
+    item.append(element);list.append(item);
+  }
+}else (document.querySelector("footer")||document.body).append(privacyLink(),document.createTextNode(" · "),settings);
 const box=document.createElement("aside");
 box.id="granthana-analytics-choice";
 box.setAttribute("aria-labelledby","granthana-analytics-title");
@@ -54,7 +64,8 @@ const heading=document.createElement("h2");
 heading.id="granthana-analytics-title";heading.tabIndex=-1;
 heading.textContent="Optional site analytics";heading.style.cssText="margin:0 0 .35rem;font-size:1.1rem;color:inherit";
 const explanation=document.createElement("p");
-explanation.textContent="Allow Google Analytics to measure page visits, PDF link clicks and clicks to other websites. If you decline, the site works the same. You can change your choice in Analytics settings.";
+explanation.textContent="If you allow analytics, Google Analytics uses cookies to measure page visits and clicks on PDF and external links. You can decline and still use the site, or change your choice in Analytics settings. ";
+explanation.append(privacyLink());
 explanation.style.cssText="margin:0 0 .75rem;color:inherit";
 const controls=document.createElement("div");
 controls.style.cssText="display:flex;flex-wrap:wrap;gap:.5rem";
