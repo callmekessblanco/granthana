@@ -17,15 +17,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
       - name: Generate and check the sitemap
         run: node scripts/check-search.mjs --write-sitemap
       - name: Stage public site files
-        run: |
-          mkdir -p _site/scripts
-          cp -R Assets data fonts pages _site/
-          cp scripts/*.js _site/scripts/
-          cp .nojekyll favicon.ico index.html script.js sitemap.xml style.css world-atlas.css google2a299fb540029688.html _site/
-      - uses: actions/upload-pages-artifact@v3
+        run: node scripts/stage-pages.mjs
+      - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3.0.1
         with:
           path: _site
 
@@ -40,4 +38,4 @@ jobs:
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - id: deploy
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4.0.5
