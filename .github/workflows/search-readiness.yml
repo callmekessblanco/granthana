@@ -14,4 +14,5 @@ jobs:
           persist-credentials: false
       - run: node scripts/check-search.mjs --write-sitemap
       - run: node --test tests/stage-pages.test.mjs
+      - run: node --test tests/analytics-consent.test.cjs
       - run: node scripts/stage-pages.mjs

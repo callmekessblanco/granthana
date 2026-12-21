@@ -3,7 +3,34 @@
 "use strict";
 if(location.protocol!=="https:"||location.hostname!=="callmekessblanco.github.io"||!location.pathname.startsWith("/granthana/"))return;
 const key="granthana.analytics-consent.v1", disabled="ga-disable-"+MEASUREMENT_ID;
-let choice;try{choice=localStorage.getItem(key)}catch{}
+const denyKey=key+".denied";
+const cookiePath="; Path=/granthana/; Secure; SameSite=Lax";
+function storedChoice(){
+  try{return {readable:true,value:localStorage.getItem(key)}}catch{return {readable:false,value:null}}
+}
+function denialInSession(){
+  try{return sessionStorage.getItem(denyKey)==="1"}catch{return false}
+}
+function readChoice(){
+  return denialInSession()?"no":storedChoice().value;
+}
+function canUpdatePersistentChoice(){
+  // Same-value writes may be no-ops. Probe a separate key so this does not
+  // toggle analytics or cause another open GRANTHANA page to react.
+  const probe=key+".check."+Date.now().toString(36)+"."+Math.random().toString(36).slice(2);
+  let wrote=false, readBack=false;
+  try{
+    localStorage.setItem(probe,"1");wrote=true;
+    readBack=localStorage.getItem(probe)==="1";
+  }catch{}
+  if(!wrote)return false;
+  try{
+    localStorage.removeItem(probe);
+    return readBack&&localStorage.getItem(probe)===null;
+  }catch{return false}
+}
+let choice=readChoice();
+if(choice==="yes"&&!canUpdatePersistentChoice())choice=null;
 window[disabled]=choice!=="yes";
 let active=false;
 function start(){
@@ -67,6 +94,8 @@ const explanation=document.createElement("p");
 explanation.textContent="If you allow analytics, Google Analytics uses cookies to measure page visits and clicks on PDF and external links. You can decline and still use the site, or change your choice in Analytics settings. ";
 explanation.append(privacyLink());
 explanation.style.cssText="margin:0 0 .75rem;color:inherit";
+const notice=document.createElement("p");
+notice.setAttribute("role","status");
 const controls=document.createElement("div");
 controls.style.cssText="display:flex;flex-wrap:wrap;gap:.5rem";
 function button(label,run){
@@ -80,19 +109,79 @@ function setVisible(show,focus){
   box.hidden=!show;settings.setAttribute("aria-expanded",String(show));
   if(focus){if(show)heading.focus();else settings.focus();}
 }
-function select(next){
-  const hadAnalytics=active;choice=next;try{localStorage.setItem(key,next)}catch{}
-  if(next==="yes"){start();setVisible(false,true);return;}
-  window[disabled]=true;
-  for(const pair of document.cookie.split(";")){
-    const name=pair.split("=")[0].trim();
-    if(/^granthana_ga(?:_[A-Z0-9]+)?$/i.test(name))document.cookie=name+"=; Max-Age=0; Path=/granthana/; Secure; SameSite=Lax";
+function persistDenial(){
+  try{localStorage.setItem(key,"no")}catch{}
+  const saved=storedChoice();
+  if(saved.readable&&saved.value==="no")return "browser";
+  // Remove an old positive choice when updating it is not possible.
+  try{localStorage.removeItem(key)}catch{}
+  const cleared=storedChoice();
+  if(cleared.readable&&cleared.value!=="yes")return "browser";
+  // A last-resort tab preference records denial only, never an opt-in.
+  try{sessionStorage.setItem(denyKey,"1")}catch{}
+  return denialInSession()?"tab":"none";
+}
+function clearFallbackDenial(){
+  try{sessionStorage.removeItem(denyKey)}catch{}
+}
+function stopCurrentAnalytics(){
+  choice="no";window[disabled]=true;
+  try{
+    for(const pair of document.cookie.split(";")){
+      const name=pair.split("=")[0].trim();
+      if(/^granthana_ga(?:_[A-Z0-9]+)?$/i.test(name))document.cookie=name+"=; Max-Age=0"+cookiePath;
+    }
+  }catch{}
+}
+window.addEventListener("storage",event=>{
+  if(!active||choice!=="yes"||(event.key!==key&&event.key!==null))return;
+  try{if(event.storageArea!==localStorage)return}catch{return}
+  const saved=storedChoice();
+  const tabDenied=denialInSession();
+  if(saved.value==="yes"&&!tabDenied)return;
+  stopCurrentAnalytics();
+  if(saved.readable||tabDenied)location.reload();
+  else{
+    notice.textContent="Analytics is off on this page. Your browser did not confirm that the change was saved.";
+    setVisible(true,false);
   }
-  setVisible(false,true);
-  if(hadAnalytics)location.reload();
+});
+function select(next){
+  if(next==="yes"){
+    let wrote=false;
+    if(canUpdatePersistentChoice()){
+      try{localStorage.setItem(key,"yes");wrote=true}catch{}
+    }
+    const saved=storedChoice();
+    if(wrote&&saved.readable&&saved.value==="yes"){
+      clearFallbackDenial();
+      if(!denialInSession()){
+        const resume=active&&choice!=="yes";
+        choice="yes";notice.textContent="";setVisible(false,true);
+        if(resume)location.reload();else start();
+        return;
+      }
+    }
+    notice.textContent=choice==="yes"
+      ?"Your browser did not confirm that the change was saved."
+      :"Your browser did not save this change. Analytics remains off.";
+    return;
+  }
+  const hadAnalytics=active;
+  stopCurrentAnalytics();
+  const saved=persistDenial();
+  if(saved==="browser"){
+    notice.textContent="";setVisible(false,true);
+    if(hadAnalytics)location.reload();
+  }else{
+    notice.textContent=saved==="tab"
+      ?"Analytics is off in this tab. Your browser did not save the change for other tabs."
+      :"Analytics is off on this page. Your browser did not save the change; it may turn on again when you leave this page.";
+    setVisible(true,true);
+  }
 }
 controls.append(button("Allow analytics",()=>select("yes")),button("Decline analytics",()=>select("no")));
-box.append(heading,explanation,controls);
+box.append(heading,explanation,controls,notice);
 settings.addEventListener("click",()=>setVisible(box.hidden,true));
 if(choice==="yes")start();else if(choice!=="no")setVisible(true,false);
 })("G-GYWXH1BFCT");
