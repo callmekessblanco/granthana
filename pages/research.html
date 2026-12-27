@@ -39,15 +39,21 @@
   <main id="main" class="interior research paper-section">
     <div class="shell">
       <h1 class="section-heading">Research</h1>
-      <p>GRANTHANA is Kseniia Elkina’s independent research project on how large language models (LLMs) play characters in interactive stories: what they know, how they make decisions, and what changes when they take over from a human player.</p>
+      <nav class="research-jump" aria-label="Research sections">
+        <a href="#core-research">Core Research</a>
+        <a href="#haru-research-initiative">HARU Research Initiative</a>
+      </nav>
+      <div class="research-directory">
+        <section id="core-research" aria-labelledby="core-title">
+          <header>
+            <h2 id="core-title">Core Research</h2>
+            <p>Kseniia Elkina’s papers on how AI characters make decisions, remember their world and take over from human players.</p>
+          </header>
       <ol class="publications" id="publications">
         <li class="publication" id="new-neighbors">
           <article>
-            <div class="publication-art">
-              <img class="publication-cover" src="../Assets/publications/new-neighbors.jpg" width="1280" height="720" alt="">
-              <img class="publication-frame" src="../Assets/frames/publication-frame-16x9.png" width="1672" height="941" alt="">
-            </div>
-            <h2 class="publication-title"><a href="research/new-neighbors.html">New Neighbors: Consulting Fictional Characters to Design Antagonists</a></h2>
+            <img class="thumbnail" src="../Assets/publications/new-neighbors.jpg" width="1280" height="720" alt="">
+            <h3 class="publication-title"><a href="research/new-neighbors.html">New Neighbors: Consulting Fictional Characters to Design Antagonists</a></h3>
             <p>An exploratory case study in which LLM role-play characters advise a human author on designing new antagonists.</p>
             <div class="publication-actions">
               <a class="text-link" href="research/GRANTHANA_New_Neighbors_EN_Publication_v1.0.pdf" type="application/pdf">Read PDF</a>
@@ -57,11 +63,8 @@
         </li>
         <li class="publication" id="stubborn-general">
           <article>
-            <div class="publication-art">
-              <img class="publication-cover" src="../Assets/publications/stubborn-general.jpg" width="1280" height="720" alt="">
-              <img class="publication-frame" src="../Assets/frames/publication-frame-16x9.png" width="1672" height="941" alt="">
-            </div>
-            <h2 class="publication-title"><a href="research/stubborn-general.html">How One Stubborn General Made Me Build an Entire World</a></h2>
+            <img class="thumbnail" src="../Assets/publications/stubborn-general.jpg" width="1280" height="720" alt="">
+            <h3 class="publication-title"><a href="research/stubborn-general.html">How One Stubborn General Made Me Build an Entire World</a></h3>
             <p>A case study of how one role-play continuity failure led to a narrative engine that separates the world state, what characters know, and what they do.</p>
             <div class="publication-actions">
               <a class="text-link" href="research/GRANTHANA_Stubborn_General_EN_Publication_v1.0_Final.pdf" type="application/pdf">Read PDF</a>
@@ -71,11 +74,8 @@
         </li>
         <li class="publication" id="accumulated-persona">
           <article>
-            <div class="publication-art">
-              <img class="publication-cover" src="../Assets/publications/accumulated-persona.jpg?v=d63d8fff" width="1280" height="720" alt="">
-              <img class="publication-frame" src="../Assets/frames/publication-frame-16x9.png" width="1672" height="941" alt="">
-            </div>
-            <h2 class="publication-title"><a href="research/accumulated-persona.html">Functional Utilization of Accumulated Persona in LLM Agents: The Stranger Within, The Digital Ghost, and Wolf in Sheep's Clothing</a></h2>
+            <img class="thumbnail" src="../Assets/publications/accumulated-persona.jpg?v=d63d8fff" width="1280" height="720" alt="">
+            <h3 class="publication-title"><a href="research/accumulated-persona.html">Functional Utilization of Accumulated Persona in LLM Agents: The Stranger Within, The Digital Ghost, and Wolf in Sheep's Clothing</a></h3>
             <p>An exploratory study of what happens to a fictional character’s identity, goals, and decisions when a human player hands control to an LLM in an ongoing interactive story.</p>
             <div class="publication-actions">
               <a class="text-link" href="research/GRANTHANA_Accumulated_Persona_EN_Publication_v1.0_Final.pdf" type="application/pdf">Read PDF</a>
@@ -84,11 +84,28 @@
           </article>
         </li>
       </ol>
-      <section id="haru-research-initiative" aria-labelledby="haru-title">
-        <h2 class="section-heading" id="haru-title">HARU Research Initiative</h2>
-        <p>Follow the people and experiments behind GRANTHANA in a series of webcomics based on real conversations.</p>
-        <a class="text-link" href="lab-diaries/index.html">Read GRANTHANA Lab Diaries</a>
-      </section>
+        </section>
+        <section id="haru-research-initiative" aria-labelledby="haru-title">
+          <header>
+            <h2 id="haru-title">HARU Research Initiative</h2>
+            <p><a class="text-link" href="lab-diaries/index.html">GRANTHANA Lab Diaries</a> pairs webcomics about the research team with the conversations that inspired them.</p>
+          </header>
+          <ol class="episodes">
+          <li><a href="lab-diaries/a-letter-from-next-year.html">
+            <img class="thumbnail" src="../Assets/lab-diaries/letter/01.webp" width="1254" height="1254" alt="">
+            <div><small>Episode 03</small><h3>A Letter from Next Year</h3><p>Two brothers, ten messages and a snowman with a letter from the future.</p></div>
+          </a></li>
+          <li><a href="lab-diaries/where-is-qwenchy.html">
+            <img class="thumbnail" src="../Assets/lab-diaries/qwenchy/00.webp" width="1254" height="1254" alt="">
+            <div><small>Episode 02</small><h3>Where Is Qwenchy?</h3><p>The lab intern is missing. Someone behind a closed door is busy being two people.</p></div>
+          </a></li>
+          <li><a href="lab-diaries/the-staircase-incident.html">
+            <img class="thumbnail" src="../Assets/lab-diaries/cover.webp" width="1254" height="1254" alt="">
+            <div><small>Episode 01</small><h3>The Staircase Incident</h3><p>One line of dialogue survives a very unusual test of character agency.</p></div>
+          </a></li>
+          </ol>
+        </section>
+      </div>
     </div>
   </main>
   <footer class="site-footer">
