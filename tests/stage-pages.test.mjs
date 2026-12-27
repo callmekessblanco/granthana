@@ -76,3 +76,16 @@ test('refuses to reuse an existing staging output', t => {
   assert.throws(() => stagePages(f.root), /EEXIST/);
   assert.equal(readFileSync(f.output('should-not-survive'), 'utf8'), 'stale data');
 });
+
+test('Lab Diaries pages include the shared consent gate exactly once', t => {
+  const f = fixture(t);
+  const gate = '<script src="/granthana/scripts/analytics.js" defer></script>';
+  for (const name of ['existing', 'future']) {
+    f.put('pages/lab-diaries/' + name + '.html', '<!doctype html><html><head>' + (name === 'existing' ? gate : '') + '</head><body></body></html>');
+  }
+  stagePages(f.root);
+  for (const name of ['existing', 'future']) {
+    const html = readFileSync(f.output('pages/lab-diaries/' + name + '.html'), 'utf8');
+    assert.equal(html.split(gate).length, 2);
+  }
+});

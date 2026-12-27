@@ -1,4 +1,4 @@
-import { copyFileSync, lstatSync, mkdirSync, readFileSync, readdirSync } from 'node:fs';
+import { writeFileSync, copyFileSync, lstatSync, mkdirSync, readFileSync, readdirSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -111,6 +111,14 @@ export function stagePages(root = repository) {
   for (const path of files) {
     const dest = join(output, path);
     mkdirSync(dirname(dest), { recursive: true });
+    if (path.startsWith('pages/lab-diaries/') && path.endsWith('.html')) {
+      const html = readFileSync(join(root, path), 'utf8');
+      const tag = '<script src="/granthana/scripts/analytics.js" defer></script>';
+      const count = html.split(tag).length - 1;
+      if (count > 1 || (!count && !/<html\b[^>]*>/i.test(html))) fail(path, 'Invalid Lab Diaries analytics placement');
+      writeFileSync(dest, count ? html : html.replace(/<html\b[^>]*>/i, '$&' + tag));
+      continue;
+    }
     copyFileSync(join(root, path), dest);
   }
   return files.length;
