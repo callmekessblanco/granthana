@@ -41,7 +41,7 @@ function start(){
   window.gtag=gtag;
   const page=new URL(location.href);
   page.hash="";
-  const campaignSources=new Set(["linkedin","github","zenodo","orcid","newsletter","email","x","bluesky","mastodon"]);
+  const campaignSources=new Set(["linkedin","instagram","github","zenodo","orcid","newsletter","email","x","bluesky","mastodon"]);
   const campaignMediums=new Set(["social","email","referral","organic"]);
   for(const field of [...new Set(page.searchParams.keys())]){
     const allowed=field==="utm_source"?campaignSources:field==="utm_medium"?campaignMediums:null;

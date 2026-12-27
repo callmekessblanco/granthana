@@ -83,3 +83,11 @@ assert.equal(fresh.reloads.length,1);assert.deepEqual(fresh.writes,[
  assert.match(background.notice,/did not confirm/);
 }
 console.log('PASS: normal opt-in/withdrawal; prefix cookie cleanup; current URL/referrer redaction unchanged; verified stale yes removal; tab-only negative fallback and fresh-context read-only boot guard; all-storage failure with no reload; opt-in write/read failures; cross-tab withdrawal event.');
+
+{
+ const url='https://callmekessblanco.github.io/granthana/pages/lab-diaries/a-letter-from-next-year.html?utm_source=instagram&utm_medium=social';
+ const ig=fixture({href:url+'&igsh=discard#letter'});
+ assert.equal(ig.hits.length,0);
+ ig.act('Allow analytics');
+ assert.equal(ig.queue.find(a=>a[0]==='set')[1].page_location,url);
+}
